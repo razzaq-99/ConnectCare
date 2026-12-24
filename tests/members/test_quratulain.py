@@ -1,6 +1,5 @@
 # Owner: Quratulain | Branch: feature/function-tools
 # Agent: cc-quratulain-dev | Test: python -m scripts.team test quratulain
-# TODO(Quratulain): Add an edge case for your implementation. Keep these acceptance checks.
 import asyncio
 
 from cc.assistant.functions import dispatch
@@ -48,3 +47,17 @@ def test_cheapest_and_unavailable():
         ]:
             data = recommend_package(s, place, 70, budget)
             assert data["offer"] is None and data["reason"]
+
+
+def test_edge_cases():
+    bw = estimate_bandwidth(0, 0, 10)
+    assert bw["required_mbps"] == 10
+    assert bw["assumptions"] == {
+        "work_mbps": 10,
+        "stream_mbps": 20,
+        "spare_mbps": 10,
+    }
+    with Session() as s:
+        low_budget = recommend_package(s, "Gulberg III", 70, 4000)
+        assert low_budget["offer"] is None
+        assert low_budget["reason"].startswith("No matching")

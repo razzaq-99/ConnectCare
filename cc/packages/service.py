@@ -1,17 +1,25 @@
 # Owner: Quratulain | Branch: feature/function-tools
 # Agent: cc-quratulain-dev | Test: python -m scripts.team test quratulain
-# Work on the TODOs below. Keep the public interface and the owner header.
+from sqlalchemy import select
+
+from cc.coverage.service import area_row
 from cc.db import require
-from cc.pending import Pending
 
 from .models import Package
 
 
 def estimate_bandwidth(work_sessions: int, streams: int, spare_mbps: int = 10):
-    # TODO(Quratulain): Return required_mbps using 10 Mbps per work call,
-    # 20 per stream and spare_mbps. Include assumptions with work_mbps,
-    # stream_mbps and spare_mbps. The provided Demand schema validates inputs.
-    raise Pending("bandwidth estimate")
+    work_mbps = 10
+    stream_mbps = 20
+    required_mbps = work_sessions * work_mbps + streams * stream_mbps + spare_mbps
+    return {
+        "required_mbps": required_mbps,
+        "assumptions": {
+            "work_mbps": work_mbps,
+            "stream_mbps": stream_mbps,
+            "spare_mbps": spare_mbps,
+        },
+    }
 
 
 def calculate_initial_cost(p):
@@ -35,16 +43,50 @@ def offer(s, package_id, lock=False):
 
 
 def catalog(s, area, connection_type="fiber"):
-    # TODO(Quratulain): MCP 6 | list_internet_packages. Resolve area_row,
-    # reject non-fiber requests, query Package rows within the area speed limit.
-    # Return packages (quotes via calculate_initial_cost sorted by price),
-    # survey_required and free_ports. Retain the shared quote helper for the UI.
-    raise Pending("internet package catalog")
+    require(
+        connection_type.lower().strip() == "fiber",
+        "Only fiber connections are supported.",
+        409,
+    )
+    a = area_row(s, area)
+    rows = s.scalars(
+        select(Package)
+        .where(Package.speed <= a.limit)
+        .order_by(Package.price, Package.speed)
+    ).all()
+    return {
+        "area": a.name,
+        "city": a.city,
+        "packages": [calculate_initial_cost(p) for p in rows],
+        "survey_required": a.survey,
+        "free_ports": a.ports,
+    }
 
 
 def recommend_package(s, area, required_mbps, budget_pkr):
-    # TODO(Quratulain): Use catalog and return {"offer": cheapest_quote}
-    # satisfying both speed and monthly budget. For no ports, survey or
-    # no eligible plan return offer=None with a useful reason. Begin the
-    # budget/speed mismatch reason with "No matching".
-    raise Pending("plan recommendation")
+    data = catalog(s, area)
+    if data["survey_required"]:
+        return {
+            "offer": None,
+            "reason": "A site survey is required before recommending a package.",
+        }
+    if data["free_ports"] <= 0:
+        return {
+            "offer": None,
+            "reason": "No free ports are currently available in this area.",
+        }
+    matches = [
+        p
+        for p in data["packages"]
+        if p["speed_mbps"] >= required_mbps and p["monthly_pkr"] <= budget_pkr
+    ]
+    if not matches:
+        return {
+            "offer": None,
+            "reason": (
+                f"No matching package meets {required_mbps} Mbps "
+                f"within PKR {budget_pkr} per month."
+            ),
+        }
+    cheapest = min(matches, key=lambda p: (p["monthly_pkr"], p["speed_mbps"]))
+    return {"offer": cheapest}
