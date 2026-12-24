@@ -1,0 +1,3 @@
+CC-P03 · Identity requirements · v1.0 · §1 Verification
+Effective 2026-12-01 · Synthetic pilot
+An identity document and proof of the service address must be verified. Have your original ID ready for the technician. Never upload IDs into the pilot chat.

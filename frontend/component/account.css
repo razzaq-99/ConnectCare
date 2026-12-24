@@ -1,0 +1,305 @@
+/* Shared starter code | Reviewer: Iftikhar. Coordinate interface changes before editing. */
+.account {
+  --ink: #10263d;
+  max-width: none;
+  display: grid;
+  place-items: center;
+  min-height: clamp(734px, 61vw, 950px);
+  padding: 36px 5vw;
+  background:
+    radial-gradient(ellipse at 12% 16%, #dff7f4, transparent 47%),
+    radial-gradient(ellipse at 85% 80%, #e0eaff, transparent 55%), #f6fafd;
+  color: var(--ink);
+}
+.access {
+  display: grid;
+  grid-template-columns: 47% 1fr;
+  max-width: 1040px;
+  width: 100%;
+  min-height: 616px;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  box-shadow:
+    0 30px 85px -27px #2047662b,
+    0 3px 12px #19475907;
+  overflow: hidden;
+  background: white;
+}
+.brand-pane {
+  position: relative;
+  overflow: hidden;
+  padding: 41px 11% 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse at 31% 27%, #a8f3e499, transparent 60%),
+    radial-gradient(ellipse at 90% 64%, #c8dcff, transparent 58%),
+    linear-gradient(145deg, #f2fffc, #dcf2ff 64%, #e3f9f6);
+}
+.brand-logo {
+  width: 195px;
+}
+.brand-orb {
+  margin: 4px -14.1% 0;
+}
+.brand-copy h2 {
+  font-size: clamp(33px, 3.3vw, 45px);
+  letter-spacing: -0.058em;
+  line-height: 1.09;
+  margin: 0 0 18px;
+}
+.brand-copy h2 span {
+  color: #00796f;
+}
+.brand-copy p {
+  max-width: 345px;
+  font-size: 16.5px;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: #405a74;
+  margin: 0;
+}
+.form-pane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px clamp(34px, 5.45vw, 78px);
+}
+.access-inner {
+  width: 100%;
+  max-width: 394px;
+}
+.account h1 {
+  font-size: clamp(29px, 2.6vw, 36px);
+  line-height: 1.14;
+  letter-spacing: -0.055em;
+  margin: 0 0 11px;
+}
+.account-note {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 30px;
+  color: #52687d;
+  letter-spacing: -0.015em;
+}
+.account fieldset {
+  padding: 0;
+  border: none;
+  margin: 0;
+  min-width: 0;
+}
+.account .credential {
+  margin: 0 0 7px;
+  letter-spacing: -0.01em;
+  font-size: 14px;
+  color: #243b52;
+  display: block;
+}
+.account .entry-box {
+  position: relative;
+  margin: 0 0 20px;
+}
+.account .entry-box:last-child {
+  margin-bottom: 0;
+}
+.entry-box > svg {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  color: #657c8f;
+  pointer-events: none;
+}
+.entry-box input,
+.entry-box select {
+  padding: 0 12px 0 46px;
+  height: 52px;
+  margin: 0;
+  width: 100%;
+  font: inherit;
+  font-size: 15.5px;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  border-radius: 12px;
+  border: 1px solid #d2dfe5;
+  background-color: #fcfdfe;
+}
+.entry-box input[type='password'],
+.entry-box input[name='password'] {
+  padding-right: 48px;
+}
+.entry-box input:focus,
+.entry-box select:focus {
+  outline: none;
+  background-color: white;
+  box-shadow: 0 0 0 3px #00aa971e;
+  border-color: #079c89;
+}
+.entry-box input::placeholder,
+.entry-box select:invalid {
+  color: #758797;
+  opacity: 1;
+}
+.account .reveal-pass {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-content: center;
+  color: #637a90;
+  background: transparent;
+  border: none;
+}
+.account .reveal-pass:hover {
+  color: #007e74;
+  background: #ecf8f6;
+}
+.hint {
+  display: block;
+  color: #597082;
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin-top: -11px;
+}
+#accountStatus:not(:empty) {
+  margin-top: 18px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  background: #e7f8f3;
+  color: #086056;
+}
+#accountStatus.bad:not(:empty) {
+  background: #fff2ee;
+  color: #983524;
+}
+.continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 51px;
+  width: 100%;
+  margin-top: 26px;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #009887, #00796e);
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  box-shadow: 0 6px 14px -5px #0879655e;
+}
+.continue:hover {
+  background: #006d64;
+}
+.mode-switch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+  flex-wrap: wrap;
+  color: #53667d;
+  font-size: 14px;
+  margin-top: 23px;
+}
+.mode-switch button,
+.steps button {
+  border: 0;
+  background: transparent;
+  color: #007b71;
+  padding: 3px;
+  font-size: inherit;
+}
+.mode-switch button:hover,
+.steps button:hover {
+  text-decoration: underline;
+}
+.steps {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+  color: #007e74;
+  font-size: 13px;
+  font-weight: 700;
+}
+.steps button:not([hidden]) {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-right: auto;
+  padding: 0;
+}
+@media (max-width: 820px) {
+  .account {
+    padding: 28px 18px;
+    min-height: 720px;
+  }
+  .access {
+    max-width: 460px;
+    display: block;
+    min-height: 0;
+    border-radius: 23px;
+  }
+  .brand-pane {
+    height: 106px;
+    display: flex;
+    justify-content: center;
+    padding: 0 7%;
+  }
+  .brand-logo {
+    width: 166px;
+    position: relative;
+    z-index: 1;
+  }
+  .brand-orb {
+    position: absolute;
+    right: -45px;
+    top: -32px;
+    width: 260px;
+    margin: 0;
+  }
+  .brand-copy {
+    display: none;
+  }
+  .form-pane {
+    padding: 34px 7% 32px;
+  }
+  .account-note {
+    margin-bottom: 24px;
+  }
+  .account h1 {
+    font-size: 29px;
+  }
+  .entry-box input,
+  .entry-box select {
+    font-size: 16px;
+  }
+  .entry-box select {
+    padding-right: 33px;
+  }
+}
+@media (max-width: 420px) {
+  .account {
+    padding: 16px 12px;
+    min-height: 650px;
+  }
+  .brand-pane {
+    height: 86px;
+  }
+  .brand-orb {
+    top: -27px;
+    right: -50px;
+    width: 218px;
+  }
+  .brand-logo {
+    width: 154px;
+  }
+  .mode-switch {
+    font-size: 13.5px;
+    gap: 2px;
+  }
+}

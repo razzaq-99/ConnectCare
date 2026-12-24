@@ -1,0 +1,3 @@
+CC-P07 · Visit cancellation · v1.0 · §1 Effect
+Effective 2026-12-01 · Synthetic pilot
+Confirm cancellation for a specific booking to release its slot and port. The approved application stays open. A future slot or port is not guaranteed.

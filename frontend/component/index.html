@@ -1,0 +1,544 @@
+<!doctype html>
+<!-- Shared starter code | Reviewer: Iftikhar. Coordinate interface changes before editing. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI Assistant | ConnectCare Lite</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url(inter400Regular.ttf) format('truetype');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url(inter700Bold.ttf) format('truetype');
+        font-weight: 700;
+        font-display: swap;
+      }
+      :root {
+        font:
+          16px/1.55 Inter,
+          'Segoe UI',
+          sans-serif;
+        background: #f4f8fb;
+        color: #10243a;
+        --accent: #007e74;
+        --muted: #53667d;
+        --stroke: #dce6eb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        position: relative;
+        max-width: 1640px;
+        margin: 0 auto;
+        container-type: inline-size;
+      }
+      svg {
+        display: block;
+      }
+      svg text {
+        user-select: none;
+      }
+      svg .action {
+        cursor: pointer;
+        transition: filter 0.15s;
+        touch-action: manipulation;
+      }
+      svg .action:hover {
+        filter: brightness(0.96);
+      }
+      svg .action:active {
+        filter: brightness(0.91);
+      }
+      :focus-visible {
+        outline: 3px solid #1b9f97;
+        outline-offset: 3px;
+      }
+      svg .action:focus-visible {
+        outline-offset: 0;
+      }
+      #message {
+        position: absolute;
+        resize: none;
+        left: 21.48%;
+        width: 57%;
+        top: 47.5%;
+        height: 7.3%;
+        border: 0;
+        padding: 0 4px;
+        margin: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 1.32cqw;
+        line-height: 1.47;
+        color: #182e43;
+        outline: 0;
+        scrollbar-width: thin;
+      }
+      #message::placeholder {
+        color: #6b8195;
+        opacity: 1;
+      }
+      main:has(#message:focus)::after {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+        border: 2px solid #12a892;
+        left: 20.04%;
+        top: 45.12%;
+        width: 59.88%;
+        height: 16.8%;
+        box-sizing: border-box;
+        border-radius: 1.65cqw;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        padding: 11px 14px;
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid var(--stroke);
+        max-width: 100%;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 15px;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      button:hover {
+        background: #f0faf9;
+        border-color: #90cec6;
+      }
+      button.primary {
+        background: var(--accent);
+        color: white;
+        border-color: transparent;
+      }
+      button.primary:hover {
+        background: #006d65;
+      }
+      button.red {
+        color: #b53838;
+        border-color: #f3d1d1;
+      }
+      button.red:hover {
+        background: #fff3f3;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.62;
+      }
+      button.wide {
+        display: block;
+        width: 100%;
+        margin-top: 12px;
+      }
+      .flat {
+        background: transparent;
+        border-color: transparent;
+        color: var(--accent);
+      }
+      dialog {
+        border: 1px solid #dae7e9;
+        box-shadow: 0 20px 100px #062f4330;
+        border-radius: 23px;
+        width: min(530px, 94vw);
+        max-height: 92dvh;
+        max-width: 96vw;
+        padding: 0;
+        color: inherit;
+        overscroll-behavior: contain;
+      }
+      dialog::backdrop {
+        background: #061f3557;
+        backdrop-filter: blur(5px);
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      dialog[open] {
+        animation: appear 0.18s ease-out;
+      }
+      @keyframes appear {
+        from {
+          transform: translateY(7px);
+          opacity: 0;
+        }
+      }
+      #modalhead {
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 25px;
+        border-bottom: 1px solid #e7eef1;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        background: white;
+      }
+      h2 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.8px;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 0 0 6px;
+      }
+      #close {
+        padding: 0;
+        width: 37px;
+        height: 37px;
+        border-radius: 50%;
+        background: #eff5f7;
+        color: #3b5666;
+        display: grid;
+        place-items: center;
+        border: none;
+      }
+      #body {
+        padding: 21px 25px 24px;
+      }
+      .sublabel,
+      p {
+        margin: 0 0 16px;
+      }
+      .sublabel,
+      .dim {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .info {
+        background: #e6f6f0;
+        border-radius: 14px;
+        padding: 15px 16px;
+        color: #075e55;
+        font-size: 15px;
+        margin: 14px 0;
+      }
+      .warn {
+        background: #fff4df;
+        color: #79440e;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+      input,
+      select {
+        margin-top: 5px;
+        display: block;
+        width: 100%;
+        font-size: 16px;
+        font-weight: 400;
+      }
+      select {
+        appearance: none;
+        background-image:
+          linear-gradient(45deg, transparent 50%, #476271 50%),
+          linear-gradient(135deg, #476271 50%, transparent 50%);
+        background-size: 6px 6px;
+        background-position:
+          calc(100% - 21px) 52%,
+          calc(100% - 15px) 52%;
+        background-repeat: no-repeat;
+        padding-right: 30px;
+      }
+      .row,
+      .entry {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        gap: 12px;
+        padding: 13px 15px;
+        border: 1px solid var(--stroke);
+        border-radius: 14px;
+        margin: 10px 0;
+        overflow-wrap: anywhere;
+      }
+      .row span + span {
+        font-size: 14px;
+        color: var(--accent);
+      }
+      .row b {
+        display: block;
+        font-size: 16px;
+      }
+      .row small,
+      .entry small {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 400;
+        display: block;
+      }
+      .entry {
+        font-size: 15px;
+      }
+      .entry b {
+        color: #08776a;
+        font-size: 14px;
+      }
+      .itemprice {
+        white-space: nowrap;
+        font-weight: 700;
+      }
+      dl {
+        margin: 6px 0 22px;
+      }
+      dl div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid #e7eef1;
+        padding: 10px 0;
+      }
+      dt {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      dd {
+        margin: 0;
+        text-align: right;
+        font-weight: 700;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+      #toast {
+        position: fixed;
+        z-index: 4;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        border-radius: 12px;
+        padding: 12px 20px;
+        color: white;
+        background: #154948;
+        font-size: 15px;
+        max-width: 94%;
+        width: max-content;
+        box-shadow: 0 6px 28px #25344522;
+        pointer-events: none;
+      }
+      #chat {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        max-height: 49dvh;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 2px 3px;
+      }
+      .bubble {
+        background: #f0f6f9;
+        padding: 14px 17px;
+        border-radius: 16px 16px 16px 3px;
+        max-width: 92%;
+        width: fit-content;
+        font-size: 16px;
+        overflow-wrap: anywhere;
+      }
+      .bubble.user {
+        background: #007e74;
+        color: white;
+        align-self: flex-end;
+        border-radius: 16px 16px 3px 16px;
+      }
+      .bubble button {
+        font-size: 14px;
+        color: var(--accent);
+        padding: 8px 12px;
+        margin-top: 10px;
+        display: block;
+      }
+      #follow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      #follow input {
+        margin: 0;
+        min-width: 0;
+        flex: 1;
+      }
+      #follow button {
+        padding: 13px;
+      }
+      .twins {
+        display: flex;
+        gap: 10px;
+      }
+      .twins button {
+        flex: 1;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 6px 0 0;
+      }
+      .tabs button {
+        color: var(--accent);
+        font-size: 14px;
+        padding: 7px 12px;
+      }
+      @media (max-width: 1020px) {
+        main {
+          max-width: 550px;
+        }
+        #message {
+          left: 9%;
+          width: 83%;
+          height: 6.15%;
+          top: 40.5%;
+          font-size: max(16px, 4.05cqw);
+        }
+        main:has(#message:focus)::after {
+          left: 4.44%;
+          top: 38.44%;
+          width: 91.12%;
+          height: 14.62%;
+          border-radius: 5.33cqw;
+        }
+      }
+      @media (max-width: 550px) {
+        #body {
+          padding: 17px;
+        }
+        #modalhead {
+          padding: 14px 17px;
+        }
+        h2 {
+          font-size: 20px;
+        }
+        button.row {
+          padding: 13px 10px;
+          gap: 6px;
+        }
+        .row small {
+          font-size: 13px;
+        }
+        .row b {
+          font-size: 15px;
+        }
+        .entry {
+          padding: 12px;
+        }
+        #modal[open] {
+          width: 100%;
+          max-width: 100%;
+          margin: auto 0 0;
+          border-radius: 22px 22px 0 0;
+          max-height: 94dvh;
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      body[aria-busy='true'] {
+        cursor: progress;
+      }
+      body[aria-busy='true'] .action,
+      body[aria-busy='true'] button:not(#close) {
+        pointer-events: none;
+        opacity: 0.65;
+      }
+      body[aria-busy='true']::before {
+        content: '';
+        height: 3px;
+        position: fixed;
+        top: 0;
+        z-index: 10;
+        background: linear-gradient(90deg, #5edcca, #0f87fe);
+        width: 100%;
+      }
+      .bubble {
+        white-space: pre-line;
+      }
+      .bubble small {
+        display: block;
+        margin-top: 7px;
+        color: #486278;
+        font-size: 12px;
+      }
+      details {
+        margin-top: 10px;
+        color: #3f6577;
+        font-size: 12px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      #modal[open] {
+        max-height: min(650px, 90dvh);
+      }
+      .row {
+        white-space: normal;
+      }
+      #chat {
+        max-height: 340px;
+      }
+      #toast {
+        bottom: 35px;
+      }
+      @media (max-width: 1020px) {
+        #modal[open] {
+          margin: 42px auto auto;
+          max-height: min(615px, 85dvh);
+        }
+        #toast {
+          top: 55px;
+          bottom: auto;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./account.css" />
+  </head>
+  <body>
+    <main aria-label="ConnectCare"></main>
+    <dialog id="modal" aria-labelledby="title">
+      <header id="modalhead">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Close">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </header>
+      <div id="body"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

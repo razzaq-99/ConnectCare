@@ -1,0 +1,482 @@
+[
+  {
+    "id": "CASE-001",
+    "area": "Gulberg III",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 3,
+    "text": "Gulberg III apartment fiber. Building permission delayed. Collected written approval. Delay 3 days."
+  },
+  {
+    "id": "CASE-002",
+    "area": "Gulberg III",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Gulberg III apartment fiber. Fiber cabinet locked. Caretaker provided access. Delay 1 days."
+  },
+  {
+    "id": "CASE-003",
+    "area": "Gulberg III",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 7,
+    "text": "Gulberg III apartment fiber. No free port. Waited for new capacity. Delay 7 days."
+  },
+  {
+    "id": "CASE-004",
+    "area": "Gulberg III",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Gulberg III house fiber. Identity proof missing. Verified a replacement document. Delay 2 days."
+  },
+  {
+    "id": "CASE-005",
+    "area": "Gulberg III",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Gulberg III apartment fiber. Router stock delay. Rebooked with equipment. Delay 1 days."
+  },
+  {
+    "id": "CASE-006",
+    "area": "Gulberg III",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 4,
+    "text": "Gulberg III house fiber. Drop cable obstruction. Completed a site survey. Delay 4 days."
+  },
+  {
+    "id": "CASE-007",
+    "area": "Gulberg III",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Gulberg III apartment fiber. Service address mismatch. Corrected proof of address. Delay 2 days."
+  },
+  {
+    "id": "CASE-008",
+    "area": "Gulberg III",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Gulberg III house fiber. Power unavailable. Customer arranged power. Delay 1 days."
+  },
+  {
+    "id": "CASE-009",
+    "area": "Gulberg III",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Gulberg III apartment fiber. Technician slot taken. Reserved the next available slot. Delay 2 days."
+  },
+  {
+    "id": "CASE-010",
+    "area": "Gulberg III",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 0,
+    "text": "Gulberg III apartment fiber. Historical building permission exception. An old pilot allowed verbal consent. Superseded by CC-P02. Delay 0 days."
+  },
+  {
+    "id": "CASE-011",
+    "area": "DHA Phase 5",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 3,
+    "text": "DHA Phase 5 apartment fiber. Building permission delayed. Collected written approval. Delay 3 days."
+  },
+  {
+    "id": "CASE-012",
+    "area": "DHA Phase 5",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "DHA Phase 5 apartment fiber. Fiber cabinet locked. Caretaker provided access. Delay 1 days."
+  },
+  {
+    "id": "CASE-013",
+    "area": "DHA Phase 5",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 7,
+    "text": "DHA Phase 5 house fiber. No free port. Waited for new capacity. Delay 7 days."
+  },
+  {
+    "id": "CASE-014",
+    "area": "DHA Phase 5",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "DHA Phase 5 apartment fiber. Identity proof missing. Verified a replacement document. Delay 2 days."
+  },
+  {
+    "id": "CASE-015",
+    "area": "DHA Phase 5",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "DHA Phase 5 house fiber. Router stock delay. Rebooked with equipment. Delay 1 days."
+  },
+  {
+    "id": "CASE-016",
+    "area": "DHA Phase 5",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 4,
+    "text": "DHA Phase 5 apartment fiber. Drop cable obstruction. Completed a site survey. Delay 4 days."
+  },
+  {
+    "id": "CASE-017",
+    "area": "DHA Phase 5",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "DHA Phase 5 house fiber. Service address mismatch. Corrected proof of address. Delay 2 days."
+  },
+  {
+    "id": "CASE-018",
+    "area": "DHA Phase 5",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "DHA Phase 5 apartment fiber. Power unavailable. Customer arranged power. Delay 1 days."
+  },
+  {
+    "id": "CASE-019",
+    "area": "DHA Phase 5",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "DHA Phase 5 house fiber. Technician slot taken. Reserved the next available slot. Delay 2 days."
+  },
+  {
+    "id": "CASE-020",
+    "area": "DHA Phase 5",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 0,
+    "text": "DHA Phase 5 apartment fiber. Historical building permission exception. An old pilot allowed verbal consent. Superseded by CC-P02. Delay 0 days."
+  },
+  {
+    "id": "CASE-021",
+    "area": "Model Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 3,
+    "text": "Model Town apartment fiber. Building permission delayed. Collected written approval. Delay 3 days."
+  },
+  {
+    "id": "CASE-022",
+    "area": "Model Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Model Town apartment fiber. Fiber cabinet locked. Caretaker provided access. Delay 1 days."
+  },
+  {
+    "id": "CASE-023",
+    "area": "Model Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 7,
+    "text": "Model Town apartment fiber. No free port. Waited for new capacity. Delay 7 days."
+  },
+  {
+    "id": "CASE-024",
+    "area": "Model Town",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Model Town house fiber. Identity proof missing. Verified a replacement document. Delay 2 days."
+  },
+  {
+    "id": "CASE-025",
+    "area": "Model Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Model Town apartment fiber. Router stock delay. Rebooked with equipment. Delay 1 days."
+  },
+  {
+    "id": "CASE-026",
+    "area": "Model Town",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 4,
+    "text": "Model Town house fiber. Drop cable obstruction. Completed a site survey. Delay 4 days."
+  },
+  {
+    "id": "CASE-027",
+    "area": "Model Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Model Town apartment fiber. Service address mismatch. Corrected proof of address. Delay 2 days."
+  },
+  {
+    "id": "CASE-028",
+    "area": "Model Town",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Model Town house fiber. Power unavailable. Customer arranged power. Delay 1 days."
+  },
+  {
+    "id": "CASE-029",
+    "area": "Model Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Model Town apartment fiber. Technician slot taken. Reserved the next available slot. Delay 2 days."
+  },
+  {
+    "id": "CASE-030",
+    "area": "Model Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 0,
+    "text": "Model Town apartment fiber. Historical building permission exception. An old pilot allowed verbal consent. Superseded by CC-P02. Delay 0 days."
+  },
+  {
+    "id": "CASE-031",
+    "area": "Cantt",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 3,
+    "text": "Cantt apartment fiber. Building permission delayed. Collected written approval. Delay 3 days."
+  },
+  {
+    "id": "CASE-032",
+    "area": "Cantt",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Cantt apartment fiber. Fiber cabinet locked. Caretaker provided access. Delay 1 days."
+  },
+  {
+    "id": "CASE-033",
+    "area": "Cantt",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 7,
+    "text": "Cantt house fiber. No free port. Waited for new capacity. Delay 7 days."
+  },
+  {
+    "id": "CASE-034",
+    "area": "Cantt",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Cantt apartment fiber. Identity proof missing. Verified a replacement document. Delay 2 days."
+  },
+  {
+    "id": "CASE-035",
+    "area": "Cantt",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Cantt house fiber. Router stock delay. Rebooked with equipment. Delay 1 days."
+  },
+  {
+    "id": "CASE-036",
+    "area": "Cantt",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 4,
+    "text": "Cantt apartment fiber. Drop cable obstruction. Completed a site survey. Delay 4 days."
+  },
+  {
+    "id": "CASE-037",
+    "area": "Cantt",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Cantt house fiber. Service address mismatch. Corrected proof of address. Delay 2 days."
+  },
+  {
+    "id": "CASE-038",
+    "area": "Cantt",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Cantt apartment fiber. Power unavailable. Customer arranged power. Delay 1 days."
+  },
+  {
+    "id": "CASE-039",
+    "area": "Cantt",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Cantt house fiber. Technician slot taken. Reserved the next available slot. Delay 2 days."
+  },
+  {
+    "id": "CASE-040",
+    "area": "Cantt",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 0,
+    "text": "Cantt apartment fiber. Historical building permission exception. An old pilot allowed verbal consent. Superseded by CC-P02. Delay 0 days."
+  },
+  {
+    "id": "CASE-041",
+    "area": "Garden Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 3,
+    "text": "Garden Town apartment fiber. Building permission delayed. Collected written approval. Delay 3 days."
+  },
+  {
+    "id": "CASE-042",
+    "area": "Garden Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Garden Town apartment fiber. Fiber cabinet locked. Caretaker provided access. Delay 1 days."
+  },
+  {
+    "id": "CASE-043",
+    "area": "Garden Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 7,
+    "text": "Garden Town apartment fiber. No free port. Waited for new capacity. Delay 7 days."
+  },
+  {
+    "id": "CASE-044",
+    "area": "Garden Town",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Garden Town house fiber. Identity proof missing. Verified a replacement document. Delay 2 days."
+  },
+  {
+    "id": "CASE-045",
+    "area": "Garden Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Garden Town apartment fiber. Router stock delay. Rebooked with equipment. Delay 1 days."
+  },
+  {
+    "id": "CASE-046",
+    "area": "Garden Town",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 4,
+    "text": "Garden Town house fiber. Drop cable obstruction. Completed a site survey. Delay 4 days."
+  },
+  {
+    "id": "CASE-047",
+    "area": "Garden Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Garden Town apartment fiber. Service address mismatch. Corrected proof of address. Delay 2 days."
+  },
+  {
+    "id": "CASE-048",
+    "area": "Garden Town",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Garden Town house fiber. Power unavailable. Customer arranged power. Delay 1 days."
+  },
+  {
+    "id": "CASE-049",
+    "area": "Garden Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Garden Town apartment fiber. Technician slot taken. Reserved the next available slot. Delay 2 days."
+  },
+  {
+    "id": "CASE-050",
+    "area": "Garden Town",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 0,
+    "text": "Garden Town apartment fiber. Historical building permission exception. An old pilot allowed verbal consent. Superseded by CC-P02. Delay 0 days."
+  },
+  {
+    "id": "CASE-051",
+    "area": "Jail Road",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 3,
+    "text": "Jail Road apartment fiber. Building permission delayed. Collected written approval. Delay 3 days."
+  },
+  {
+    "id": "CASE-052",
+    "area": "Jail Road",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Jail Road apartment fiber. Fiber cabinet locked. Caretaker provided access. Delay 1 days."
+  },
+  {
+    "id": "CASE-053",
+    "area": "Jail Road",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 7,
+    "text": "Jail Road house fiber. No free port. Waited for new capacity. Delay 7 days."
+  },
+  {
+    "id": "CASE-054",
+    "area": "Jail Road",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Jail Road apartment fiber. Identity proof missing. Verified a replacement document. Delay 2 days."
+  },
+  {
+    "id": "CASE-055",
+    "area": "Jail Road",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Jail Road house fiber. Router stock delay. Rebooked with equipment. Delay 1 days."
+  },
+  {
+    "id": "CASE-056",
+    "area": "Jail Road",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 4,
+    "text": "Jail Road apartment fiber. Drop cable obstruction. Completed a site survey. Delay 4 days."
+  },
+  {
+    "id": "CASE-057",
+    "area": "Jail Road",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Jail Road house fiber. Service address mismatch. Corrected proof of address. Delay 2 days."
+  },
+  {
+    "id": "CASE-058",
+    "area": "Jail Road",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 1,
+    "text": "Jail Road apartment fiber. Power unavailable. Customer arranged power. Delay 1 days."
+  },
+  {
+    "id": "CASE-059",
+    "area": "Jail Road",
+    "building": "house",
+    "technology": "fiber",
+    "delay_days": 2,
+    "text": "Jail Road house fiber. Technician slot taken. Reserved the next available slot. Delay 2 days."
+  },
+  {
+    "id": "CASE-060",
+    "area": "Jail Road",
+    "building": "apartment",
+    "technology": "fiber",
+    "delay_days": 0,
+    "text": "Jail Road apartment fiber. Historical building permission exception. An old pilot allowed verbal consent. Superseded by CC-P02. Delay 0 days."
+  }
+]

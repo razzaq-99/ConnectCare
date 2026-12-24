@@ -1,0 +1,3 @@
+CC-P08 · Rescheduling · v1.0 · §1 Changing a visit
+Effective 2026-12-01 · Synthetic pilot
+Choose another open slot and confirm the change. The original booking remains in place if the requested time becomes unavailable. All visit times use Pakistan Standard Time.

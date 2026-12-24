@@ -1,0 +1,3 @@
+CC-P06 · Router equipment · v1.0 · §1 Handover
+Effective 2026-12-01 · Synthetic pilot
+The technician checks the fiber termination and connects the included Wi-Fi router. Keep an accessible power socket ready. Speeds over Wi-Fi can vary.
