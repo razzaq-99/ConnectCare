@@ -63,16 +63,39 @@ def search_installation_cases(
         return search_index(client, query, filters, hybrid)
 
 
-def search_index(client, query, filters, hybrid=True):
-    # TODO(Rizwan): Call client.search with search_text=query and top=3.
-    # Allow area/building filters only. Escape single quotes for OData literals.
-    # In hybrid mode call embeddings([query]) and pass a VectorizedQuery for
-    # "vector" with k_nearest_neighbors=20. In keyword mode skip embeddings.
-    # Return up to 3 ordinary dicts containing only id, area, building, text,
-    # delay_days, technology. Never expose vectors, scores or service credentials.
-    from cc.pending import Pending
+ALLOWED_FILTERS = ("area", "building")
+PUBLIC_FIELDS = ("id", "area", "building", "text", "delay_days", "technology")
 
-    raise Pending("Azure AI Search hybrid retrieval")
+
+def _escape_odata(value: str) -> str:
+    return str(value).replace("'", "''")
+
+
+def search_index(client, query, filters, hybrid=True):
+    clauses = [
+        f"{key} eq '{_escape_odata(value)}'"
+        for key, value in (filters or {}).items()
+        if key in ALLOWED_FILTERS and value
+    ]
+    kwargs = {"search_text": query, "top": 3}
+    if clauses:
+        kwargs["filter"] = " and ".join(clauses)
+    if hybrid:
+        from azure.search.documents.models import VectorizedQuery
+
+        vector = embeddings([query])[0]
+        kwargs["vector_queries"] = [
+            VectorizedQuery(
+                vector=vector,
+                k_nearest_neighbors=20,
+                fields="vector",
+            )
+        ]
+    results = client.search(**kwargs)
+    return [
+        {field: row[field] for field in PUBLIC_FIELDS if field in row}
+        for row in list(results)[:3]
+    ]
 
 
 def local_policy(name):
