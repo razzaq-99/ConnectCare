@@ -3,16 +3,22 @@
 # Work on the TODOs below. Keep the public interface and the owner header.
 """MCP 8 | reschedule_installation. Only the approval layer supplies commit=True."""
 
-from cc.pending import Pending
+from cc.installations import rules
+from cc.installations.models import Slot
 
 
 def move(s, app, area, params, commit):
-    # TODO(Rizwan): Use owned_booking to check booking ID/version. Validate the
-    # new target with open_target using reserved=True (a move keeps its port).
-    # On commit move the existing booking, increment both slot versions and booking
-    # version, keep app scheduled and leave port count unchanged.
-    # Preview first: return rules.snapshot(s, booking_or_none, target_or_none, params)
-    # without writes if commit=False. Use rules.receipt(s, app, booking) on commit.
-    # It increments app.version and flushes. Never call s.commit() in this handler.
-    # Helpers live in cc.installations.rules. Test with a stale version and a replay.
-    raise Pending("move installation")
+    booking = rules.owned_booking(s, app, params)
+    target = rules.open_target(s, app, area, params, commit, reserved=True)
+    if not commit:
+        return rules.snapshot(s, booking, target, params)
+
+    old_slot = s.get(Slot, booking.slot_id, with_for_update=True)
+    booking.slot_id = target.id
+    booking.version += 1
+    if old_slot:
+        old_slot.version += 1
+    target.version += 1
+    return rules.receipt(s, app, booking)
+
+
