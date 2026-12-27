@@ -72,3 +72,18 @@ def test_schedule_after_verification(users):
     assert ports(new) == 12
     assert succeed(confirm(new, key))["visit"]["slot_id"] == slot
     assert ports(new) == 11
+
+
+def test_create_rejects_address_mismatch(users):
+    _, new = users
+    assert (
+        call(
+            new,
+            "create_connection_application",
+            address_id="A-1",
+            package_id="P75",
+            quote_version=1,
+            initial_pkr=10800,
+        ).status_code
+        == 404
+    )
