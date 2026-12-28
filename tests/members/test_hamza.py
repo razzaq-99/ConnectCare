@@ -1,8 +1,10 @@
 # Owner: Hamza | Branch: feature/foundry-iq
 # Agent: cc-hamza-dev | Test: python -m scripts.team test hamza
 # TODO(Hamza): Add an edge case for your implementation. Keep these acceptance checks.
+
 from sqlalchemy import delete
 
+from cc.applications import service
 from cc.applications.models import Document
 from cc.config import cfg
 from cc.db import Session
@@ -48,3 +50,13 @@ def test_documents_require_real_verification(users):
     assert partial["complete"] is False and partial["missing"] == [
         "Building permission"
     ]
+
+
+def test_empty_checklist_is_incomplete(users):
+    old, _ = users
+    with Session.begin() as s:
+        s.execute(delete(Document).where(Document.app_id == "CC-1086"))
+    empty = result(old, "get_document_checklist", application_id="CC-1086")
+    assert empty["documents"] == []
+    assert empty["complete"] is False
+    assert empty["missing"] == sorted(service.DOCUMENTS)

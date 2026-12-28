@@ -3,13 +3,33 @@
 # Work on the TODOs below. Keep the public interface and the owner header.
 """MCP 7 | get_document_checklist. The agent may read verification states only."""
 
-from cc.pending import Pending
+from cc.applications import service
 
 
 def documents(s, app):
-    # TODO(Hamza): Use service.checklist(s, app) for this application's records.
-    # Return documents, next, missing (alphabetical list of all names not verified)
-    # and complete (true only when every required service.DOCUMENTS item is verified).
-    # Include required names with no row in missing. An empty set is never verified.
-    # Derive next from complete and missing. Do not mutate records or infer approval from IQ.
-    raise Pending("document checklist")
+    checklist = service.checklist(s, app)
+    items = checklist["documents"]
+    states = {d["name"]: d["state"] for d in items}
+
+    missing = sorted(
+        {name for name in service.DOCUMENTS if states.get(name) != "verified"}
+        | {d["name"] for d in items if d["state"] != "verified"}
+    )
+    complete = (
+        bool(items)
+        and bool(service.DOCUMENTS)
+        and all(states.get(name) == "verified" for name in service.DOCUMENTS)
+        and not missing
+    )
+    next_step = (
+        "Documents verified."
+        if complete
+        else f"Await verification of missing items: {', '.join(missing)}."
+    )
+
+    return {
+        "documents": items,
+        "missing": missing,
+        "complete": complete,
+        "next": next_step,
+    }
