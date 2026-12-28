@@ -3,8 +3,15 @@
 # Work on the TODOs below. Keep the public interface and the owner header.
 """Foundry IQ policy source. Synthetic texts live in knowledge/policies."""
 
+from azure.ai.projects.models import MCPTool
+from azure.search.documents.indexes.models import (
+    AzureBlobKnowledgeSource,
+    AzureBlobKnowledgeSourceParameters,
+    KnowledgeBase,
+    KnowledgeSourceReference,
+)
+
 from cc.config import cfg
-from cc.pending import Pending
 
 
 def iq_url():
@@ -12,17 +19,26 @@ def iq_url():
 
 
 def kb_definitions():
-    # TODO(Hamza): Build (AzureBlobKnowledgeSource, KnowledgeBase) using the models
-    # from azure.search.documents.indexes. Name the source cfg.iq_base + "-blob".
-    # Use AzureBlobKnowledgeSourceParameters with container_name=cfg.policy_container
-    # and connection_string="ResourceId=<cfg.storage_resource_id>;". Link it by name
-    # with KnowledgeSourceReference. Return objects only, no network calls.
-    raise Pending("policy knowledge base")
+    source_name = f"{cfg.iq_base}-blob"
+    source = AzureBlobKnowledgeSource(
+        name=source_name,
+        azure_blob_parameters=AzureBlobKnowledgeSourceParameters(
+            connection_string=f"ResourceId={cfg.storage_resource_id};",
+            container_name=cfg.policy_container,
+        ),
+    )
+    kb = KnowledgeBase(
+        name=cfg.iq_base,
+        knowledge_sources=[KnowledgeSourceReference(name=source.name)],
+    )
+    return source, kb
 
 
 def policy_tool():
-    # TODO(Hamza): Return an azure.ai.projects.models.MCPTool. Label policy_iq,
-    # server_url=iq_url(), project_connection_id=cfg.iq_connection. Only allow
-    # knowledge_base_retrieve and set require_approval="never" for this read-only tool.
-    # Keep retrieval of current policy separate from historical cases.
-    raise Pending("Foundry IQ tool")
+    return MCPTool(
+        server_label="policy_iq",
+        server_url=iq_url(),
+        project_connection_id=cfg.iq_connection,
+        allowed_tools=["knowledge_base_retrieve"],
+        require_approval="never",
+    )
